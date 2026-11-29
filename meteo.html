@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Space+Grotesk:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="/avent.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -1904,6 +1905,7 @@
       var c = data.current;
       els.currentTemp.innerHTML = Math.round(c.temperature_2m) + '<sup>°</sup>';
       els.currentDesc.textContent = wmoLabel(c.weather_code);
+      if (window.Avent) Avent.setWeather(Math.round(c.temperature_2m), wmoLabel(c.weather_code));
       els.currentMeta.innerHTML =
         '<span>ressenti <b>' + Math.round(c.apparent_temperature) + '°</b></span>' +
         '<span>vent <b>' + Math.round(c.wind_speed_10m) + ' km/h ' + windDir(c.wind_direction_10m) + '</b></span>' +
@@ -2728,6 +2730,8 @@
 
     function tryShowKoala(data){
       if (koalaShownThisSession) return;
+      // Calendrier de l'avent ouvert (ou sur le point de l'être) : le message koala attend sa fermeture
+      if (window.Avent && Avent.isBlocking()) { Avent.onClose(function(){ tryShowKoala(data); }); return; }
 
       var now = new Date();
       var today = todayISO();
