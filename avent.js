@@ -16,7 +16,7 @@
         big = grand emoji seul, alt = message sans météo, fx = effet (snow, hearts, xmas) ── */
   var DOORS = {
     1:  { t: 'Premier jour de l’avent, petit koala 🐨 24 portes, 24 petites surprises. Pour commencer :', bon: 'un bisou tour du monde 🌍💋' },
-    2:  { t: 'Mercredi, jour off : le koala décrète une journée pyjama officielle 🛋️' },
+    2:  { bon: '💦🌷' },
     3:  { t: 'Il fait {temp}° dehors. Mission du jour : plaid, chocolat chaud, zéro effort ☕️', alt: 'Il fait froid dehors. Mission du jour : plaid, chocolat chaud, zéro effort ☕️' },
     4:  { bon: 'un chocolat chaud maison avec chantilly, servi au lit ☕️' },
     5:  { t: 'Debout à midi… mais il neige sur ta météo ❄️🐨', fx: 'snow' },
