@@ -12,33 +12,34 @@
 (function () {
   'use strict';
 
-  /* ── Contenu des portes : t = message, bon = « Bon pour », q/a = devinette (réponse à gratter),
+  /* ── Contenu des portes : t = message, bon = « Bon pour », ch = choix (partageable),
+        q + opts + ok + a = quiz (q + a seuls = réponse à gratter), hunt = chasse au trésor, defi = défi,
         big = grand emoji seul, alt = message sans météo, fx = effet (snow, hearts, xmas) ── */
   var DOORS = {
     1:  { t: 'Premier jour de l’avent, petit koala 🐨 24 portes, 24 petites surprises. Pour commencer :', bon: 'un bisou tour du monde 🌍💋' },
     2:  { bon: '💦🌷' },
-    3:  { t: 'Il fait {temp}° dehors. Mission du jour : plaid, chocolat chaud, zéro effort ☕️', alt: 'Il fait froid dehors. Mission du jour : plaid, chocolat chaud, zéro effort ☕️' },
-    4:  { bon: 'un chocolat chaud maison avec chantilly, servi au lit ☕️' },
-    5:  { t: 'Debout à midi… mais il neige sur ta météo ❄️🐨', fx: 'snow' },
-    6:  { q: 'Devinette : qu’est-ce qui est tout doux et qui t’aime plus que l’eucalyptus ?', a: 'Moi 🐨' },
-    7:  { t: 'Le lundi, c’est spaghetti 🍝 Ce soir, le koala cuisine (enfin, il essaie).' },
-    8:  { t: 'Raconte-moi ton plus beau souvenir de 2026. Je te dis le mien 📸' },
-    9:  { bon: 'un câlin à la demande, valable 24 h 🫂' },
+    3:  { t: 'Attention à pas glisser comme tu as -12 à chaque œil' },
+    4:  { t: '1 bisou ou 2 bisous ?', ch: ['1 bisou', '2 bisous'] },
+    5:  { bon: '👅🌷' },
+    6:  { bon: 'un verre d’eau pour décuver' },
+    7:  { q: 'Combien d’heures dort un koala par jour ?', opts: ['4 h', '12 h', '20 h'], ok: 2, a: 'Moins que toi 🐨💤' },
+    8:  { bon: 'un chocolat chaud pot de Nutella' },
+    9:  { hunt: 'Indice : là où dorment les chaussettes… 🧦' },
     10: { t: '{temp}° et {ciel} : la météo est formelle, aujourd’hui c’est câlins 🐨', alt: 'La météo est formelle : aujourd’hui c’est câlins 🐨' },
-    11: { t: 'Le koala a déjà mangé la moitié des chocolats du calendrier 🍫 (chut)' },
+    11: { t: '🎬 Lord of War ou The Place Beyond the Pines ?', ch: ['Lord of War', 'The Place Beyond the Pines'] },
     12: { big: '👀' },
-    13: { bon: 'une soirée film. Tu choisis, je ne dis rien (promis) 🎬' },
-    14: { q: 'Vrai ou faux : un koala dort 20 h par jour ?', a: 'Vrai. Toi, presque 🐨💤' },
+    13: { bon: 'un verre d’eau pour décuver' },
+    14: { q: 'Le plat préféré du koala ?', opts: ['Eucalyptus', 'Raclette', 'Le Teï'], ok: 2, a: 'Le Teï' },
     15: { bon: 'un massage, non négociable ✋' },
-    16: { t: 'Le koala a commencé à décorer son eucalyptus 🎄🐨' },
-    17: { t: 'Le koala a écrit au Père Noël : plus de câlins, plus de chocolat, plus de siestes. Et toi, tu as demandé quoi ? 🎅' },
+    16: { hunt: 'Indice : glissé dans l’iPad' },
+    17: { defi: 'Défi du jour : un selfie avec un bonnet de Noël 🎅📸' },
     18: { bon: 'un resto, c’est toi qui choisis 🍝' },
     19: { t: 'Plus que 6 dodos avant Noël 🎄', fx: 'hearts' },
-    20: { bon: 'un petit-déjeuner au lit, viennoiseries comprises 🥐' },
-    21: { t: 'Solstice d’hiver : la nuit la plus longue de l’année. Parfaite pour se blottir 🌙' },
-    22: { t: '{temp}° : si tu as froid, j’ai un pull bien trop grand pour toi 🧶', alt: 'S’il fait froid, j’ai un pull bien trop grand pour toi 🧶' },
-    23: { t: 'Avant-veille de Noël : le koala emballe ses derniers cadeaux en cachette 🎁' },
-    24: { t: 'Dernière porte ! Demain le Père Noël passe. Le koala, lui, est déjà sous le sapin 🎄🐨' },
+    20: { bon: 'un verre d’eau pour décuver' },
+    21: { q: 'La nuit la plus longue de l’année ?', opts: ['21 décembre', '24 décembre', '31 décembre'], ok: 0, a: 'Pour beaucoup beaucoup dormir avec le T 🌙' },
+    22: { t: '👆 ou 👅 ?', ch: ['👆', '👅'] },
+    23: { bon: 'un bisou tour du monde 🌍💋' },
+    24: { t: 'Patience pour les cadeaux mon bbbbb', fx: 'hearts' },
     25: { t: 'Joyeux Noël mon bb 🎁🎄👀', fx: 'xmas' }
   };
   /* Papiers cadeaux : [papier, motif, ruban] — rouges et roses, rubans dorés comme l'emoji 🎁 */
@@ -352,6 +353,21 @@
     '.bx.opening .lid{transform:translate3d(30px,-120px,40px) rotateZ(26deg) rotateX(-28deg);opacity:0}',
     '.av-pop2{position:fixed;left:50%;top:44%;font-size:3.2rem;line-height:1;transform:translate(-50%,0) scale(.3);opacity:0;transition:transform 1.1s cubic-bezier(.34,1.56,.64,1),opacity .5s;z-index:6}',
     '.av-pop2.up{transform:translate(-50%,-150px) scale(1.2);opacity:1}',
+    /* Choix et quiz : gros boutons */
+    '.av-ch{display:grid;gap:.6rem;margin:.2rem 0 .9rem}',
+    '.av-cb{border:none;border-radius:14px;padding:.95rem 1rem;background:var(--stripe);color:var(--ink);font:800 1.08rem ' + SANS + ';cursor:pointer;transition:transform .2s,background .35s,color .35s}',
+    '.av-cb:active{transform:scale(.97)}',
+    '.av-cb:disabled{cursor:default;opacity:.55}',
+    '.av-cb.on{background:var(--ink);color:var(--bg);opacity:1}',
+    '.av-ch.q .av-cb.on{background:#2E7D4F;color:#fff}',
+    '.av-cb.no{animation:avShake .7s ease;background:#F2C6CC}',
+    '.av-ch.emo{grid-template-columns:1fr 1fr}',
+    '.av-ch.emo .av-cb{font-size:2.6rem;line-height:1;padding:1rem .5rem}',
+    '.av-res-t{min-height:1.5em;font-weight:700;margin:-.2rem 0 1rem;opacity:.85}',
+    '.av-good{color:#2E7D4F;font-size:1.1rem}',
+    /* Trésor et défi : tampon sur le message */
+    '.av-res{position:relative;padding:.2rem .4rem 1.4rem}',
+    '.av-res .av-stamp{right:.2rem;bottom:.1rem}',
     '@media(prefers-reduced-motion:reduce){.av,.av *,.avent-gift{animation:none!important;transition:none!important}}'
   ].join('');
 
@@ -385,6 +401,9 @@
     var D = DOORS[d];
     if (D.big) return D.big;
     if (D.bon) return '🎟️';
+    if (D.ch) return '🤔';
+    if (D.hunt) return '🗝️';
+    if (D.defi) return '🎯';
     if (D.q) return '❓';
     var m = null;
     try { m = (D.t || '').match(new RegExp('\\p{Extended_Pictographic}', 'u')); } catch (e) {}
@@ -795,7 +814,8 @@
     var w = e.target.closest('.av-card-w');
     if (w) {
       if (e.target === w || e.target.closest('[data-back]')) { closeCard(); return; }
-      var s = e.target.closest('[data-share]'); if (s) share(+w.dataset.d, s);
+      var s = e.target.closest('[data-share]'); if (s) { share(+w.dataset.d, s); return; }
+      cardAction(e, w);
       return;
     }
     if (e.target.closest('[data-close]')) { closeCal(); return; }
@@ -817,20 +837,79 @@
     stageOpen(b, d);
   }
 
-  function showCard(d) {
-    if (!root || root.querySelector('.av-card-w')) return;
-    var D = DOORS[d], h = '<div class="av-day">' + esc(dateLabel(d)) + '</div>';
+  function cardInner(d, fresh) {
+    var D = DOORS[d], v = store.val[d], h = '<div class="av-day">' + esc(dateLabel(d)) + '</div>', main = '';
     if (D.fx === 'xmas') h += KOALA.replace('class="av-kx"', 'class="av-kx pop"');
     if (D.big) h += '<div class="av-big" role="img" aria-label="Regard">' + esc(D.big) + '</div>';
     if (D.t) { if (D.t.indexOf('{temp}') >= 0 || D.t.indexOf('{ciel}') >= 0) h += wxIcon(); h += '<p class="av-msg">' + esc(textOf(d)) + '</p>'; }
-    if (D.q) h += '<p class="av-msg">' + esc(D.q) + '</p><div class="av-sc"><p class="ans">' + esc(D.a) + '</p><canvas tabindex="0" aria-label="Réponse cachée : gratte ou appuie sur Entrée"></canvas></div>';
-    if (D.bon) h += '<div class="av-tk"><div class="tl">Bon pour</div><div class="tt">' + esc(D.bon) + '</div>' + (store.val[d] ? '<span class="av-stamp">Validé ✓</span>' : '') + '</div>';
-    h += '<div class="av-acts">' + (D.bon ? '<button type="button" class="av-btn" data-share>Partager</button>' : '') +
-      '<button type="button" class="av-link" data-back>Retour au calendrier</button></div>';
+    if (D.ch) {
+      var emo = D.ch.every(function (c) { return c.length <= 3; });
+      h += '<div class="av-ch' + (emo ? ' emo' : '') + '">' + D.ch.map(function (c, i) {
+        return '<button type="button" class="av-cb' + (v === i ? ' on' : '') + '" data-ch="' + i + '">' + esc(c) + '</button>';
+      }).join('') + '</div><p class="av-res-t">' + (typeof v === 'number' ? 'Ton choix : <b>' + esc(D.ch[v]) + '</b>' : 'Touche ta réponse') + '</p>';
+      if (typeof v === 'number') main = '<button type="button" class="av-btn" data-shch>Partager mon choix</button>';
+    }
+    if (D.q && D.opts) {
+      h += '<p class="av-msg">' + esc(D.q) + '</p><div class="av-ch q">' + D.opts.map(function (o, i) {
+        return '<button type="button" class="av-cb' + (v === true && i === D.ok ? ' on' : '') + '" data-qz="' + i + '"' + (v === true ? ' disabled' : '') + '>' + esc(o) + '</button>';
+      }).join('') + '</div><p class="av-res-t av-qm">' + (v === true ? '<span class="av-good">' + esc(D.a) + '</span>' : '') + '</p>';
+    } else if (D.q) {
+      h += '<p class="av-msg">' + esc(D.q) + '</p><div class="av-sc"><p class="ans">' + esc(D.a) + '</p><canvas tabindex="0" aria-label="Réponse cachée : gratte ou appuie sur Entrée"></canvas></div>';
+    }
+    if (D.hunt || D.defi) {
+      h += '<div class="av-res"><p class="av-msg">' + esc(D.hunt || D.defi) + '</p>' +
+        (v === true ? '<span class="av-stamp' + (fresh ? ' anim' : '') + '">' + (D.hunt ? 'Trouvé ✓' : 'Relevé ✓') + '</span>' : '') + '</div>';
+      main = v === true ? '<button type="button" class="av-btn" data-shdone>Partager</button>'
+        : '<button type="button" class="av-btn" data-done>' + (D.hunt ? 'Trouvé ! 🎉' : 'Fait ✓') + '</button>';
+    }
+    if (D.bon) {
+      h += '<div class="av-tk"><div class="tl">Bon pour</div><div class="tt">' + esc(D.bon) + '</div>' + (v ? '<span class="av-stamp">Validé ✓</span>' : '') + '</div>';
+      main = '<button type="button" class="av-btn" data-share>Partager</button>';
+    }
+    return h + '<div class="av-acts">' + main + '<button type="button" class="av-link" data-back>Retour au calendrier</button></div>';
+  }
+  function refreshCard(w, d, fresh) {
+    w.querySelector('.av-card').innerHTML = cardInner(d, fresh);
+    var f = w.querySelector('.av-btn') || w.querySelector('[data-back]'); if (f) f.focus({ preventScroll: true });
+  }
+  /* Partage d'un texte simple (choix, trésor, défi) : feuille de partage iPhone, sinon copie */
+  function shareTxt(text, btn) {
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
+    var done = function () { var t = btn.textContent; btn.textContent = 'Copié ✓'; setTimeout(function () { btn.textContent = t; }, 1800); };
+    var fallback = function () {
+      var ta = el('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done();
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  function cardAction(e, w) {
+    var d = +w.dataset.d, D = DOORS[d], t;
+    if ((t = e.target.closest('[data-ch]'))) { store.val[d] = +t.dataset.ch; save(); refreshCard(w, d); return true; }
+    if ((t = e.target.closest('[data-shch]'))) { shareTxt(dateLabel(d) + ' : je choisis ' + D.ch[store.val[d]], t); return true; }
+    if ((t = e.target.closest('[data-qz]'))) {
+      if (+t.dataset.qz === D.ok) { store.val[d] = true; save(); refreshCard(w, d); fx.innerHTML = ''; confetti(fx); }
+      else {
+        t.classList.remove('no'); void t.offsetWidth; t.classList.add('no');
+        var m = w.querySelector('.av-qm'); if (m) m.innerHTML = 'Raté ! 🐨 Réessaie';
+      }
+      return true;
+    }
+    if ((t = e.target.closest('[data-done]'))) { store.val[d] = true; save(); refreshCard(w, d, true); fx.innerHTML = ''; confetti(fx); return true; }
+    if ((t = e.target.closest('[data-shdone]'))) {
+      shareTxt(D.hunt ? 'J’ai trouvé le trésor du ' + dateLabel(d) + ' 🎉' : 'Défi du ' + dateLabel(d) + ' relevé ✓ 🎅📸', t); return true;
+    }
+    return false;
+  }
+
+  function showCard(d) {
+    if (!root || root.querySelector('.av-card-w')) return;
+    var D = DOORS[d];
     var w = el('div', 'av-card-w'); w.dataset.d = d;
-    w.innerHTML = '<div class="av-card" role="document">' + h + '</div>';
+    w.innerHTML = '<div class="av-card" role="document">' + cardInner(d) + '</div>';
     root.appendChild(w);
-    if (D.q) scratch(w.querySelector('.av-sc'));
+    if (D.q && !D.opts) scratch(w.querySelector('.av-sc'));
     prepareShare(d);
     fx.innerHTML = '';
     if (D.fx === 'snow' || D.fx === 'xmas') {
@@ -841,7 +920,7 @@
     }
     if (D.fx === 'hearts') hearts(fx);
     if (D.fx === 'xmas') setTimeout(function () { confetti(fx); }, 350);
-    var btn = w.querySelector('[data-share]') || w.querySelector('[data-back]');
+    var btn = w.querySelector('.av-btn') || w.querySelector('[data-back]');
     setTimeout(function () { btn.focus({ preventScroll: true }); }, 60);
   }
   function closeCard() {
