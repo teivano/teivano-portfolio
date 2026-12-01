@@ -1905,7 +1905,7 @@
       var c = data.current;
       els.currentTemp.innerHTML = Math.round(c.temperature_2m) + '<sup>°</sup>';
       els.currentDesc.textContent = wmoLabel(c.weather_code);
-      if (window.Avent) Avent.setWeather(Math.round(c.temperature_2m), wmoLabel(c.weather_code));
+      if (window.Avent) Avent.setWeather(Math.round(c.temperature_2m), wmoLabel(c.weather_code), c.weather_code);
       els.currentMeta.innerHTML =
         '<span>ressenti <b>' + Math.round(c.apparent_temperature) + '°</b></span>' +
         '<span>vent <b>' + Math.round(c.wind_speed_10m) + ' km/h ' + windDir(c.wind_direction_10m) + '</b></span>' +
