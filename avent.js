@@ -20,7 +20,7 @@
     2:  { bon: '💦🌷' },
     3:  { t: 'Attention à pas glisser comme tu as -12 à chaque œil' },
     4:  { t: '1 bisou ou 2 bisous ?', ch: ['1 bisou', '2 bisous'] },
-    5:  { bon: '👅🌷' },
+    5:  { bon: '👅🌷 (quand tu seras rétablie)' },
     6:  { bon: 'un verre d’eau pour décuver' },
     7:  { q: 'Combien d’heures dort un koala par jour ?', opts: ['4 h', '12 h', '20 h'], ok: 2, a: 'Moins que toi 🐨💤' },
     8:  { bon: 'un chocolat chaud pot de Nutella' },
